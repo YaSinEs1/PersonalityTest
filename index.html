@@ -1,0 +1,2614 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پرونده محرمانه شخصیت</title>
+  <style>
+    :root {
+      --bg: #0f1220;
+      --card: #171b2f;
+      --card2: #1f2540;
+      --text: #f3f5ff;
+      --muted: #b9c0e0;
+      --accent: #8b5cf6;
+      --accent2: #22c55e;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #22294a 0, var(--bg) 45%);
+      color: var(--text);
+      font-family: Tahoma, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .wrap { width: min(940px, 100%); }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #38bdf8);
+      box-shadow: 0 0 0 5px rgba(139,92,246,.15);
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero {
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(139,92,246,.22), rgba(34,197,94,.10));
+      border-bottom: 1px solid var(--border);
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .sub {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 70ch;
+    }
+    .body { padding: 28px; }
+    .row {
+      display: grid;
+      grid-template-columns: 1.6fr .9fr;
+      gap: 18px;
+    }
+    @media (max-width: 840px) {
+      .row { grid-template-columns: 1fr; }
+      .hero, .body { padding: 20px; }
+    }
+    .panel {
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    .progress {
+      width: 100%;
+      height: 12px;
+      background: rgba(255,255,255,.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 18px;
+    }
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #22c55e);
+      border-radius: inherit;
+      transition: width .25s ease;
+    }
+    .question {
+      font-size: clamp(22px, 2.4vw, 30px);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .hint {
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+    .opt {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      color: var(--text);
+      padding: 15px 16px;
+      border-radius: 16px;
+      text-align: right;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1.5;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .opt:hover {
+      transform: translateY(-1px);
+      border-color: rgba(139,92,246,.45);
+      background: rgba(139,92,246,.10);
+    }
+    .opt kbd {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px;
+      padding: 2px 8px;
+      margin-left: 10px;
+      font-size: 12px;
+      color: #fff;
+    }
+    .side-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .stat {
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .stat .label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .stat .value {
+      font-size: 21px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+    .result-card { display: grid; gap: 16px; }
+    .result-title {
+      font-size: clamp(24px, 3vw, 34px);
+      margin-bottom: 4px;
+    }
+    .result-big {
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .result-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(34,197,94,.2);
+      background: rgba(34,197,94,.12);
+      color: #baf7cb;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .group-list {
+      display: grid;
+      gap: 10px;
+    }
+    .item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .item strong { font-size: 16px; }
+    .item span { color: var(--muted); font-size: 13px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .btn {
+      border: 0;
+      background: linear-gradient(135deg, var(--accent), #38bdf8);
+      color: white;
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(139,92,246,.28);
+    }
+    .btn.secondary {
+      background: rgba(255,255,255,.07);
+      box-shadow: none;
+      border: 1px solid var(--border);
+    }
+    .note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(34,197,94,.12);
+      color: #baf7cb;
+      border: 1px solid rgba(34,197,94,.20);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .small { font-size: 13px; color: var(--muted); }
+    .kbdline {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    code.inline {
+      background: rgba(255,255,255,.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    textarea.copybox {
+      width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      direction: rtl;
+      line-height: 1.8;
+      font-family: inherit;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span> پرونده محرمانه شخصیت</div>
+      <div id="topInfo">25 سؤال • انتخاب با 1 تا 4</div>
+    </div>
+
+    <div class="card">
+      <div class="hero">
+        <h1>پرونده محرمانه تو چیست؟</h1>
+        <p class="sub">
+          به 25 سؤال جواب بده و یک گزارش کامل بگیر: قدرت اصلی، ضعف پنهان، تهدید احتمالی، راهکار، شغل مناسب، کتاب و فیلم پیشنهادی.
+        </p>
+      </div>
+      <div class="body" id="app"></div>
+    </div>
+  </div>
+
+  <script>
+    const TRAITS = ["logic", "creativity", "discipline", "social", "calm", "adventure", "ambition", "curiosity", "warmth", "humor"];
+    const MAX_QUESTIONS = 25;
+
+    const QUESTIONS = [
+      { q: "وقتی با یک تصمیم مهم روبه‌رو می‌شوی، اول چه می‌کنی؟", o: [
+        { t: "همه چیز را می‌سنجم و منطقی جلو می‌روم", w: { logic: 2, discipline: 1 } },
+        { t: "یک ایده‌ی تازه و متفاوت پیدا می‌کنم", w: { creativity: 2, curiosity: 1 } },
+        { t: "با آدم‌های مورد اعتمادم صحبت می‌کنم", w: { social: 2, warmth: 1 } },
+        { t: "سریع دست به عمل می‌زنم", w: { adventure: 2, ambition: 1 } },
+      ]},
+      { q: "بیشتر از چه نوع برنامه‌ای لذت می‌بری؟", o: [
+        { t: "برنامه‌ای که دقیق و مرتب باشد", w: { discipline: 2, logic: 1 } },
+        { t: "برنامه‌ای که جای خلاقیت داشته باشد", w: { creativity: 2, curiosity: 1 } },
+        { t: "برنامه‌ای که کنار آدم‌ها باشد", w: { social: 2, warmth: 1 } },
+        { t: "برنامه‌ای که غیرمنتظره و هیجان‌انگیز باشد", w: { adventure: 2, humor: 1 } },
+      ]},
+      { q: "اگر از کسی ناراحت شوی، معمولاً...", o: [
+        { t: "ساکت می‌مانی تا فکر کنی", w: { calm: 2, logic: 1 } },
+        { t: "سعی می‌کنی موضوع را بهتر و خلاقانه حل کنی", w: { creativity: 2, warmth: 1 } },
+        { t: "مستقیم حرف می‌زنی", w: { social: 1, ambition: 1, logic: 1 } },
+        { t: "فاصله می‌گیری و بعد تصمیم می‌گیری", w: { discipline: 2, calm: 1 } },
+      ]},
+      { q: "در گروه بیشتر چه نقشی داری؟", o: [
+        { t: "تحلیل‌گر", w: { logic: 2, curiosity: 1 } },
+        { t: "ایده‌ساز", w: { creativity: 2, humor: 1 } },
+        { t: "هماهنگ‌کننده", w: { social: 2, warmth: 1 } },
+        { t: "پیش‌برنده", w: { ambition: 2, discipline: 1 } },
+      ]},
+      { q: "وقتی یک کار سخت داری، چه چیزی کمک می‌کند؟", o: [
+        { t: "برنامه‌ریزی مرحله‌به‌مرحله", w: { discipline: 2, logic: 1 } },
+        { t: "انگیزه از یک ایده‌ی بزرگ", w: { ambition: 2, curiosity: 1 } },
+        { t: "حمایت و حرف‌زدن با دیگران", w: { social: 2, warmth: 1 } },
+        { t: "استراحت کوتاه و دوباره شروع کردن", w: { calm: 2, humor: 1 } },
+      ]},
+      { q: "اگر بخواهی یک مهارت را خیلی سریع یاد بگیری، کدام مهم‌تر است؟", o: [
+        { t: "تمرکز", w: { discipline: 2, logic: 1 } },
+        { t: "کنجکاوی", w: { curiosity: 2, creativity: 1 } },
+        { t: "تکرار و تمرین", w: { discipline: 1, ambition: 2 } },
+        { t: "دیدن نمونه‌های مختلف", w: { creativity: 1, social: 1, curiosity: 1 } },
+      ]},
+      { q: "مردم معمولاً تو را چگونه می‌بینند؟", o: [
+        { t: "باهوش و حسابگر", w: { logic: 2, discipline: 1 } },
+        { t: "خاص و متفاوت", w: { creativity: 2, curiosity: 1 } },
+        { t: "خوب و قابل‌اعتماد", w: { warmth: 2, social: 1 } },
+        { t: "پر انرژی و جسور", w: { adventure: 2, ambition: 1 } },
+      ]},
+      { q: "یک روز ایده‌آل برای تو کدام است؟", o: [
+        { t: "روز آرام با کارهای مشخص", w: { calm: 2, discipline: 1 } },
+        { t: "روز پر از ایده و خلق کردن", w: { creativity: 2, curiosity: 1 } },
+        { t: "روز شلوغ با آدم‌های مختلف", w: { social: 2, warmth: 1 } },
+        { t: "روز پر از حرکت و ماجراجویی", w: { adventure: 2, humor: 1 } },
+      ]},
+      { q: "کدام جمله بیشتر به تو می‌خورد؟", o: [
+        { t: "کم‌حرف ولی دقیق", w: { logic: 2, calm: 1 } },
+        { t: "ذهنم همیشه در حال ساختن چیز جدید است", w: { creativity: 2, curiosity: 1 } },
+        { t: "از ارتباط با آدم‌ها انرژی می‌گیرم", w: { social: 2, warmth: 1 } },
+        { t: "از شروع کردن نمی‌ترسم", w: { adventure: 2, ambition: 1 } },
+      ]},
+      { q: "اگر بخواهی یک کار را به بهترین شکل انجام بدهی، مهم‌ترین چیز چیست؟", o: [
+        { t: "دقت", w: { logic: 2, discipline: 1 } },
+        { t: "سلیقه", w: { creativity: 2, warmth: 1 } },
+        { t: "همکاری", w: { social: 2, warmth: 1 } },
+        { t: "جرأت", w: { adventure: 2, ambition: 1 } },
+      ]},
+      { q: "در یک جمع جدید، اول چه می‌کنی؟", o: [
+        { t: "سکوت و مشاهده", w: { calm: 2, logic: 1 } },
+        { t: "سر صحبت را باز می‌کنم", w: { social: 2, humor: 1 } },
+        { t: "فضا را می‌سنجم و بعد وارد می‌شوم", w: { discipline: 1, logic: 1, calm: 1 } },
+        { t: "سراغ آدم‌های جذاب‌تر می‌روم", w: { curiosity: 2, adventure: 1 } },
+      ]},
+      { q: "بیشتر به چه چیزی افتخار می‌کنی؟", o: [
+        { t: "اینکه خوب تصمیم می‌گیرم", w: { logic: 2, discipline: 1 } },
+        { t: "اینکه ایده‌های خاص دارم", w: { creativity: 2, curiosity: 1 } },
+        { t: "اینکه برای بقیه مفیدم", w: { warmth: 2, social: 1 } },
+        { t: "اینکه از سختی‌ها رد می‌شوم", w: { ambition: 2, adventure: 1 } },
+      ]},
+      { q: "وقتی لازم باشد بین آرامش و هیجان یکی را انتخاب کنی، تو...", o: [
+        { t: "آرامش را ترجیح می‌دهم", w: { calm: 2, discipline: 1 } },
+        { t: "هیجان را انتخاب می‌کنم", w: { adventure: 2, humor: 1 } },
+        { t: "بستگی به موقعیت دارد", w: { logic: 1, curiosity: 1 } },
+        { t: "سعی می‌کنم هر دو را با هم داشته باشم", w: { creativity: 2, social: 1 } },
+      ]},
+      { q: "اگر بخواهی یک پروژه را شروع کنی، کدام کار برایت لذت‌بخش‌تر است؟", o: [
+        { t: "ساختن نقشه راه", w: { discipline: 2, logic: 1 } },
+        { t: "پیدا کردن یک ایده متفاوت", w: { creativity: 2, curiosity: 1 } },
+        { t: "جمع کردن تیم", w: { social: 2, warmth: 1 } },
+        { t: "شروع فوری و دیدن نتیجه", w: { adventure: 2, ambition: 1 } },
+      ]},
+      { q: "در مقابل اشتباه، معمولاً چه واکنشی داری؟", o: [
+        { t: "سریع تحلیلش می‌کنم", w: { logic: 2, discipline: 1 } },
+        { t: "از آن یک چیز تازه می‌سازم", w: { creativity: 2, humor: 1 } },
+        { t: "با آرامش جمعش می‌کنم", w: { calm: 2, warmth: 1 } },
+        { t: "بیشتر تلاش می‌کنم جبران کنم", w: { ambition: 2, adventure: 1 } },
+      ]},
+      { q: "کدام هدیه بیشتر خوشحالت می‌کند؟", o: [
+        { t: "چیز کاربردی", w: { logic: 2, discipline: 1 } },
+        { t: "چیز خاص و خلاقانه", w: { creativity: 2, curiosity: 1 } },
+        { t: "چیز احساسی و صمیمی", w: { warmth: 2, social: 1 } },
+        { t: "چیز هیجان‌انگیز یا ماجراجویانه", w: { adventure: 2, humor: 1 } },
+      ]},
+      { q: "کدام نوع محتوا را بیشتر می‌پسندی؟", o: [
+        { t: "آموزشی و دقیق", w: { logic: 2, curiosity: 1 } },
+        { t: "سرگرم‌کننده و خلاق", w: { creativity: 2, humor: 1 } },
+        { t: "انسانی و احساسی", w: { warmth: 2, social: 1 } },
+        { t: "پر از چالش و تجربه", w: { adventure: 2, ambition: 1 } },
+      ]},
+      { q: "وقتی یک هدف داری، بیشتر چه چیزی تو را جلو می‌برد؟", o: [
+        { t: "نظم", w: { discipline: 2, logic: 1 } },
+        { t: "رویای بزرگ", w: { ambition: 2, creativity: 1 } },
+        { t: "حس خوبِ پیشرفت", w: { calm: 2, warmth: 1 } },
+        { t: "چالش", w: { adventure: 2, curiosity: 1 } },
+      ]},
+      { q: "اگر بخواهی در یک جمع بدرخشی، چه می‌کنی؟", o: [
+        { t: "با حرف حساب", w: { logic: 2, discipline: 1 } },
+        { t: "با ایده‌ی خاص", w: { creativity: 2, curiosity: 1 } },
+        { t: "با صمیمیت", w: { warmth: 2, social: 1 } },
+        { t: "با انرژی و جسارت", w: { adventure: 2, humor: 1 } },
+      ]},
+      { q: "وقتی خسته‌ای، کدام بهتر تو را برمی‌گرداند؟", o: [
+        { t: "تنهایی و استراحت", w: { calm: 2, discipline: 1 } },
+        { t: "یک کار خلاقانه", w: { creativity: 2, curiosity: 1 } },
+        { t: "حرف‌زدن با آدم‌های خوب", w: { social: 2, warmth: 1 } },
+        { t: "تغییر فضا و حرکت", w: { adventure: 2, humor: 1 } },
+      ]},
+      { q: "اگر مجبور باشی روی یک نقطه ضعف کار کنی، کدام را انتخاب می‌کنی؟", o: [
+        { t: "تعویق انداختن", w: { discipline: 2, logic: 1 } },
+        { t: "پراکنده‌بودن ذهن", w: { creativity: 1, curiosity: 2 } },
+        { t: "بیش‌ازحد فکر کردن به نظر دیگران", w: { social: 2, warmth: 1 } },
+        { t: "بی‌صبری", w: { adventure: 2, ambition: 1 } },
+      ]},
+      { q: "اگر یک روز بد داشته باشی، اول چه چیزی بیشتر به تو کمک می‌کند؟", o: [
+        { t: "نوشتن و مرتب‌کردن فکرها", w: { logic: 2, discipline: 1 } },
+        { t: "یک کار خلاقانه یا سرگرم‌کننده", w: { creativity: 2, humor: 1 } },
+        { t: "حرف‌زدن با یک آدم مطمئن", w: { warmth: 2, social: 1 } },
+        { t: "بیرون‌رفتن و عوض‌کردن فضا", w: { adventure: 2, curiosity: 1 } },
+      ]},
+      { q: "وقتی چیزی برایت مهم است، معمولاً...", o: [
+        { t: "زیاد فکر می‌کنم تا درست شود", w: { logic: 2, discipline: 1 } },
+        { t: "راهی خاص برایش پیدا می‌کنم", w: { creativity: 2, curiosity: 1 } },
+        { t: "از دل آدم‌ها کمک می‌گیرم", w: { social: 2, warmth: 1 } },
+        { t: "تا آخر می‌جنگم", w: { ambition: 2, adventure: 1 } },
+      ]},
+      { q: "اگر یکی از دوستانت به تو زنگ بزند، معمولاً چه اتفاقی می‌افتد؟", o: [
+        { t: "به او راه‌حل می‌دهم", w: { logic: 2, discipline: 1 } },
+        { t: "یک ایده‌ی تازه برایش می‌سازم", w: { creativity: 2, humor: 1 } },
+        { t: "خوب گوش می‌دهم", w: { warmth: 2, social: 1 } },
+        { t: "دعوتش می‌کنم برای یک حرکت جدید", w: { adventure: 2, curiosity: 1 } },
+      ]},
+      { q: "کدام توصیف از تو درست‌تر است؟", o: [
+        { t: "حساب‌شده", w: { logic: 2, discipline: 1 } },
+        { t: "خلاق", w: { creativity: 2, curiosity: 1 } },
+        { t: "قلب‌دار", w: { warmth: 2, social: 1 } },
+        { t: "جسور", w: { adventure: 2, ambition: 1 } },
+      ]},
+    ];
+
+    const BOOKS = [
+  {
+    "title": "Atomic Habits",
+    "tags": [
+      "discipline",
+      "logic"
+    ]
+  },
+  {
+    "title": "Deep Work",
+    "tags": [
+      "discipline",
+      "logic"
+    ]
+  },
+  {
+    "title": "The 7 Habits of Highly Effective People",
+    "tags": [
+      "discipline",
+      "logic"
+    ]
+  },
+  {
+    "title": "Essentialism",
+    "tags": [
+      "discipline",
+      "logic"
+    ]
+  },
+  {
+    "title": "Thinking, Fast and Slow",
+    "tags": [
+      "logic",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Sapiens",
+    "tags": [
+      "curiosity",
+      "logic"
+    ]
+  },
+  {
+    "title": "Man’s Search for Meaning",
+    "tags": [
+      "calm",
+      "warmth"
+    ]
+  },
+  {
+    "title": "The Power of Habit",
+    "tags": [
+      "discipline",
+      "logic"
+    ]
+  },
+  {
+    "title": "The Lean Startup",
+    "tags": [
+      "ambition",
+      "logic"
+    ]
+  },
+  {
+    "title": "Zero to One",
+    "tags": [
+      "ambition",
+      "logic"
+    ]
+  },
+  {
+    "title": "Start with Why",
+    "tags": [
+      "ambition",
+      "social"
+    ]
+  },
+  {
+    "title": "The Subtle Art of Not Giving a F*ck",
+    "tags": [
+      "calm",
+      "humor"
+    ]
+  },
+  {
+    "title": "How to Win Friends and Influence People",
+    "tags": [
+      "social",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Nonviolent Communication",
+    "tags": [
+      "social",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Emotional Intelligence",
+    "tags": [
+      "warmth",
+      "social"
+    ]
+  },
+  {
+    "title": "Quiet",
+    "tags": [
+      "calm",
+      "logic"
+    ]
+  },
+  {
+    "title": "Ikigai",
+    "tags": [
+      "calm",
+      "warmth"
+    ]
+  },
+  {
+    "title": "The Mountain Is You",
+    "tags": [
+      "calm",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Dare to Lead",
+    "tags": [
+      "ambition",
+      "social"
+    ]
+  },
+  {
+    "title": "Grit",
+    "tags": [
+      "ambition",
+      "discipline"
+    ]
+  },
+  {
+    "title": "Can’t Hurt Me",
+    "tags": [
+      "adventure",
+      "ambition"
+    ]
+  },
+  {
+    "title": "Steal Like an Artist",
+    "tags": [
+      "creativity",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Big Magic",
+    "tags": [
+      "creativity",
+      "warmth"
+    ]
+  },
+  {
+    "title": "The Creative Act",
+    "tags": [
+      "creativity",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Artist’s Way",
+    "tags": [
+      "creativity",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The War of Art",
+    "tags": [
+      "discipline",
+      "creativity"
+    ]
+  },
+  {
+    "title": "The Alchemist",
+    "tags": [
+      "adventure",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "1984",
+    "tags": [
+      "logic",
+      "calm"
+    ]
+  },
+  {
+    "title": "The Great Gatsby",
+    "tags": [
+      "social",
+      "warmth"
+    ]
+  },
+  {
+    "title": "To Kill a Mockingbird",
+    "tags": [
+      "warmth",
+      "logic"
+    ]
+  },
+  {
+    "title": "Pride and Prejudice",
+    "tags": [
+      "social",
+      "warmth"
+    ]
+  },
+  {
+    "title": "The Lord of the Rings",
+    "tags": [
+      "adventure",
+      "ambition"
+    ]
+  },
+  {
+    "title": "Harry Potter and the Sorcerer’s Stone",
+    "tags": [
+      "curiosity",
+      "warmth"
+    ]
+  },
+  {
+    "title": "The Hobbit",
+    "tags": [
+      "adventure",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Catcher in the Rye",
+    "tags": [
+      "calm",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Kite Runner",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "Educated",
+    "tags": [
+      "discipline",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Drive",
+    "tags": [
+      "ambition",
+      "logic"
+    ]
+  },
+  {
+    "title": "Range",
+    "tags": [
+      "curiosity",
+      "logic"
+    ]
+  },
+  {
+    "title": "The Gifts of Imperfection",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "The Psychology of Money",
+    "tags": [
+      "logic",
+      "discipline"
+    ]
+  },
+  {
+    "title": "The One Thing",
+    "tags": [
+      "discipline",
+      "logic"
+    ]
+  },
+  {
+    "title": "The Almanack of Naval Ravikant",
+    "tags": [
+      "curiosity",
+      "logic"
+    ]
+  },
+  {
+    "title": "No Rules Rules",
+    "tags": [
+      "ambition",
+      "logic"
+    ]
+  },
+  {
+    "title": "The Mom Test",
+    "tags": [
+      "logic",
+      "social"
+    ]
+  },
+  {
+    "title": "Originals",
+    "tags": [
+      "creativity",
+      "logic"
+    ]
+  },
+  {
+    "title": "Make Time",
+    "tags": [
+      "discipline",
+      "calm"
+    ]
+  },
+  {
+    "title": "The Courage to Be Disliked",
+    "tags": [
+      "calm",
+      "logic"
+    ]
+  },
+  {
+    "title": "Hooked",
+    "tags": [
+      "curiosity",
+      "logic"
+    ]
+  },
+  {
+    "title": "Alchemy",
+    "tags": [
+      "creativity",
+      "curiosity"
+    ]
+  }
+];
+    const MOVIES = [
+  {
+    "title": "The Shawshank Redemption",
+    "tags": [
+      "calm",
+      "ambition"
+    ]
+  },
+  {
+    "title": "The Godfather",
+    "tags": [
+      "logic",
+      "ambition"
+    ]
+  },
+  {
+    "title": "The Godfather Part II",
+    "tags": [
+      "logic",
+      "ambition"
+    ]
+  },
+  {
+    "title": "The Dark Knight",
+    "tags": [
+      "logic",
+      "ambition"
+    ]
+  },
+  {
+    "title": "12 Angry Men",
+    "tags": [
+      "logic",
+      "discipline"
+    ]
+  },
+  {
+    "title": "Pulp Fiction",
+    "tags": [
+      "creativity",
+      "humor"
+    ]
+  },
+  {
+    "title": "Schindler’s List",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "The Lord of the Rings: The Return of the King",
+    "tags": [
+      "adventure",
+      "ambition"
+    ]
+  },
+  {
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "tags": [
+      "adventure",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Lord of the Rings: The Two Towers",
+    "tags": [
+      "adventure",
+      "ambition"
+    ]
+  },
+  {
+    "title": "Forrest Gump",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "Inception",
+    "tags": [
+      "logic",
+      "creativity"
+    ]
+  },
+  {
+    "title": "Interstellar",
+    "tags": [
+      "curiosity",
+      "calm"
+    ]
+  },
+  {
+    "title": "The Matrix",
+    "tags": [
+      "logic",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Parasite",
+    "tags": [
+      "logic",
+      "creativity"
+    ]
+  },
+  {
+    "title": "Spirited Away",
+    "tags": [
+      "creativity",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Whiplash",
+    "tags": [
+      "discipline",
+      "ambition"
+    ]
+  },
+  {
+    "title": "Goodfellas",
+    "tags": [
+      "ambition",
+      "social"
+    ]
+  },
+  {
+    "title": "The Social Network",
+    "tags": [
+      "logic",
+      "ambition"
+    ]
+  },
+  {
+    "title": "Moneyball",
+    "tags": [
+      "logic",
+      "discipline"
+    ]
+  },
+  {
+    "title": "Rocky",
+    "tags": [
+      "ambition",
+      "adventure"
+    ]
+  },
+  {
+    "title": "The Pursuit of Happyness",
+    "tags": [
+      "ambition",
+      "warmth"
+    ]
+  },
+  {
+    "title": "The Intern",
+    "tags": [
+      "warmth",
+      "social"
+    ]
+  },
+  {
+    "title": "Her",
+    "tags": [
+      "warmth",
+      "creativity"
+    ]
+  },
+  {
+    "title": "La La Land",
+    "tags": [
+      "creativity",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Amélie",
+    "tags": [
+      "creativity",
+      "humor"
+    ]
+  },
+  {
+    "title": "Top Gun: Maverick",
+    "tags": [
+      "adventure",
+      "ambition"
+    ]
+  },
+  {
+    "title": "The Truman Show",
+    "tags": [
+      "curiosity",
+      "logic"
+    ]
+  },
+  {
+    "title": "The Grand Budapest Hotel",
+    "tags": [
+      "creativity",
+      "humor"
+    ]
+  },
+  {
+    "title": "The Intouchables",
+    "tags": [
+      "warmth",
+      "social"
+    ]
+  },
+  {
+    "title": "Spider-Man: Into the Spider-Verse",
+    "tags": [
+      "creativity",
+      "adventure"
+    ]
+  },
+  {
+    "title": "Fight Club",
+    "tags": [
+      "logic",
+      "creativity"
+    ]
+  },
+  {
+    "title": "The Lion King",
+    "tags": [
+      "warmth",
+      "ambition"
+    ]
+  },
+  {
+    "title": "Inside Out",
+    "tags": [
+      "warmth",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Coco",
+    "tags": [
+      "warmth",
+      "creativity"
+    ]
+  },
+  {
+    "title": "Good Will Hunting",
+    "tags": [
+      "logic",
+      "warmth"
+    ]
+  },
+  {
+    "title": "A Beautiful Mind",
+    "tags": [
+      "logic",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Lives of Others",
+    "tags": [
+      "logic",
+      "calm"
+    ]
+  },
+  {
+    "title": "Arrival",
+    "tags": [
+      "curiosity",
+      "calm"
+    ]
+  },
+  {
+    "title": "Oppenheimer",
+    "tags": [
+      "logic",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Truman Show",
+    "tags": [
+      "curiosity",
+      "logic"
+    ]
+  },
+  {
+    "title": "Chef",
+    "tags": [
+      "warmth",
+      "social"
+    ]
+  },
+  {
+    "title": "The Devil Wears Prada",
+    "tags": [
+      "discipline",
+      "social"
+    ]
+  },
+  {
+    "title": "Hidden Figures",
+    "tags": [
+      "ambition",
+      "logic"
+    ]
+  },
+  {
+    "title": "The Farewell",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "The Secret Life of Walter Mitty",
+    "tags": [
+      "adventure",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Knives Out",
+    "tags": [
+      "logic",
+      "humor"
+    ]
+  },
+  {
+    "title": "Finding Nemo",
+    "tags": [
+      "curiosity",
+      "warmth"
+    ]
+  },
+  {
+    "title": "The Princess Bride",
+    "tags": [
+      "humor",
+      "warmth"
+    ]
+  },
+  {
+    "title": "The Bucket List",
+    "tags": [
+      "warmth",
+      "adventure"
+    ]
+  }
+];
+    const NOVELS = [
+  {
+    "title": "1984",
+    "tags": [
+      "logic",
+      "calm"
+    ]
+  },
+  {
+    "title": "Animal Farm",
+    "tags": [
+      "logic",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Pride and Prejudice",
+    "tags": [
+      "warmth",
+      "social"
+    ]
+  },
+  {
+    "title": "To Kill a Mockingbird",
+    "tags": [
+      "warmth",
+      "logic"
+    ]
+  },
+  {
+    "title": "The Great Gatsby",
+    "tags": [
+      "social",
+      "warmth"
+    ]
+  },
+  {
+    "title": "The Catcher in the Rye",
+    "tags": [
+      "calm",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Kite Runner",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "The Alchemist",
+    "tags": [
+      "adventure",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Hobbit",
+    "tags": [
+      "adventure",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Lord of the Rings",
+    "tags": [
+      "adventure",
+      "ambition"
+    ]
+  },
+  {
+    "title": "Harry Potter and the Sorcerer’s Stone",
+    "tags": [
+      "curiosity",
+      "warmth"
+    ]
+  },
+  {
+    "title": "A Tale of Two Cities",
+    "tags": [
+      "logic",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Jane Eyre",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "The Little Prince",
+    "tags": [
+      "warmth",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Da Vinci Code",
+    "tags": [
+      "curiosity",
+      "logic"
+    ]
+  },
+  {
+    "title": "The Picture of Dorian Gray",
+    "tags": [
+      "curiosity",
+      "calm"
+    ]
+  },
+  {
+    "title": "Crime and Punishment",
+    "tags": [
+      "logic",
+      "calm"
+    ]
+  },
+  {
+    "title": "The Brothers Karamazov",
+    "tags": [
+      "logic",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Dune",
+    "tags": [
+      "logic",
+      "ambition"
+    ]
+  },
+  {
+    "title": "The Handmaid’s Tale",
+    "tags": [
+      "logic",
+      "calm"
+    ]
+  },
+  {
+    "title": "Brave New World",
+    "tags": [
+      "logic",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Book Thief",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "Memoirs of a Geisha",
+    "tags": [
+      "warmth",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Life of Pi",
+    "tags": [
+      "curiosity",
+      "calm"
+    ]
+  },
+  {
+    "title": "Norwegian Wood",
+    "tags": [
+      "calm",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Siddhartha",
+    "tags": [
+      "calm",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Stranger",
+    "tags": [
+      "calm",
+      "logic"
+    ]
+  },
+  {
+    "title": "The Hunger Games",
+    "tags": [
+      "ambition",
+      "adventure"
+    ]
+  },
+  {
+    "title": "The Maze Runner",
+    "tags": [
+      "adventure",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Girl with the Dragon Tattoo",
+    "tags": [
+      "logic",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Where the Crawdads Sing",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "Normal People",
+    "tags": [
+      "warmth",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Midnight Library",
+    "tags": [
+      "curiosity",
+      "calm"
+    ]
+  },
+  {
+    "title": "A Gentleman in Moscow",
+    "tags": [
+      "calm",
+      "warmth"
+    ]
+  },
+  {
+    "title": "The Name of the Wind",
+    "tags": [
+      "creativity",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Road",
+    "tags": [
+      "calm",
+      "ambition"
+    ]
+  },
+  {
+    "title": "The Goldfinch",
+    "tags": [
+      "curiosity",
+      "calm"
+    ]
+  },
+  {
+    "title": "The Secret Garden",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "The Old Man and the Sea",
+    "tags": [
+      "calm",
+      "ambition"
+    ]
+  },
+  {
+    "title": "Educated",
+    "tags": [
+      "discipline",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Anna Karenina",
+    "tags": [
+      "warmth",
+      "social"
+    ]
+  },
+  {
+    "title": "Moby-Dick",
+    "tags": [
+      "adventure",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Les Misérables",
+    "tags": [
+      "warmth",
+      "ambition"
+    ]
+  },
+  {
+    "title": "Don Quixote",
+    "tags": [
+      "humor",
+      "adventure"
+    ]
+  },
+  {
+    "title": "The Count of Monte Cristo",
+    "tags": [
+      "ambition",
+      "logic"
+    ]
+  },
+  {
+    "title": "The Bell Jar",
+    "tags": [
+      "calm",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Wuthering Heights",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "Fahrenheit 451",
+    "tags": [
+      "logic",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "One Hundred Years of Solitude",
+    "tags": [
+      "creativity",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "The Secret History",
+    "tags": [
+      "logic",
+      "curiosity"
+    ]
+  }
+];
+    const SONGS = [
+  {
+    "title": "Bohemian Rhapsody",
+    "tags": [
+      "creativity",
+      "humor"
+    ]
+  },
+  {
+    "title": "Imagine",
+    "tags": [
+      "calm",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Hotel California",
+    "tags": [
+      "calm",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Billie Jean",
+    "tags": [
+      "humor",
+      "social"
+    ]
+  },
+  {
+    "title": "Yesterday",
+    "tags": [
+      "calm",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Shape of You",
+    "tags": [
+      "social",
+      "humor"
+    ]
+  },
+  {
+    "title": "Viva La Vida",
+    "tags": [
+      "ambition",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Smells Like Teen Spirit",
+    "tags": [
+      "adventure",
+      "humor"
+    ]
+  },
+  {
+    "title": "Rolling in the Deep",
+    "tags": [
+      "ambition",
+      "logic"
+    ]
+  },
+  {
+    "title": "Fix You",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "Someone Like You",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "Numb",
+    "tags": [
+      "calm",
+      "logic"
+    ]
+  },
+  {
+    "title": "Uptown Funk",
+    "tags": [
+      "social",
+      "humor"
+    ]
+  },
+  {
+    "title": "Lose Yourself",
+    "tags": [
+      "ambition",
+      "discipline"
+    ]
+  },
+  {
+    "title": "Hallelujah",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "Take On Me",
+    "tags": [
+      "curiosity",
+      "humor"
+    ]
+  },
+  {
+    "title": "Blinding Lights",
+    "tags": [
+      "adventure",
+      "social"
+    ]
+  },
+  {
+    "title": "Don’t Stop Me Now",
+    "tags": [
+      "adventure",
+      "humor"
+    ]
+  },
+  {
+    "title": "Counting Stars",
+    "tags": [
+      "curiosity",
+      "ambition"
+    ]
+  },
+  {
+    "title": "Bad Guy",
+    "tags": [
+      "humor",
+      "creativity"
+    ]
+  },
+  {
+    "title": "Shallow",
+    "tags": [
+      "warmth",
+      "social"
+    ]
+  },
+  {
+    "title": "Seven Nation Army",
+    "tags": [
+      "ambition",
+      "logic"
+    ]
+  },
+  {
+    "title": "Sky Full of Stars",
+    "tags": [
+      "curiosity",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Chandelier",
+    "tags": [
+      "calm",
+      "creativity"
+    ]
+  },
+  {
+    "title": "Hello",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "Believer",
+    "tags": [
+      "ambition",
+      "adventure"
+    ]
+  },
+  {
+    "title": "My Way",
+    "tags": [
+      "discipline",
+      "ambition"
+    ]
+  },
+  {
+    "title": "Wonderwall",
+    "tags": [
+      "warmth",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Clocks",
+    "tags": [
+      "logic",
+      "calm"
+    ]
+  },
+  {
+    "title": "The Sound of Silence",
+    "tags": [
+      "calm",
+      "logic"
+    ]
+  },
+  {
+    "title": "Dream On",
+    "tags": [
+      "ambition",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Here Comes the Sun",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "Happy",
+    "tags": [
+      "social",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Let Her Go",
+    "tags": [
+      "calm",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Firework",
+    "tags": [
+      "ambition",
+      "creativity"
+    ]
+  },
+  {
+    "title": "Radioactive",
+    "tags": [
+      "curiosity",
+      "logic"
+    ]
+  },
+  {
+    "title": "Hey Jude",
+    "tags": [
+      "warmth",
+      "social"
+    ]
+  },
+  {
+    "title": "The Nights",
+    "tags": [
+      "adventure",
+      "ambition"
+    ]
+  },
+  {
+    "title": "Titanium",
+    "tags": [
+      "logic",
+      "ambition"
+    ]
+  },
+  {
+    "title": "Adventure of a Lifetime",
+    "tags": [
+      "adventure",
+      "curiosity"
+    ]
+  },
+  {
+    "title": "Sweet Child O' Mine",
+    "tags": [
+      "warmth",
+      "adventure"
+    ]
+  },
+  {
+    "title": "One Dance",
+    "tags": [
+      "social",
+      "adventure"
+    ]
+  },
+  {
+    "title": "Wake Me Up",
+    "tags": [
+      "curiosity",
+      "adventure"
+    ]
+  },
+  {
+    "title": "With or Without You",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "Canon in D",
+    "tags": [
+      "calm",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Lovely",
+    "tags": [
+      "calm",
+      "warmth"
+    ]
+  },
+  {
+    "title": "Watermelon Sugar",
+    "tags": [
+      "social",
+      "humor"
+    ]
+  },
+  {
+    "title": "Apologize",
+    "tags": [
+      "warmth",
+      "calm"
+    ]
+  },
+  {
+    "title": "Hips Don’t Lie",
+    "tags": [
+      "social",
+      "humor"
+    ]
+  },
+  {
+    "title": "Every Breath You Take",
+    "tags": [
+      "calm",
+      "curiosity"
+    ]
+  }
+];
+
+    const PROFILES = [
+  {
+    "id": "strategist",
+    "title": "استراتژیست ساکت",
+    "mbti": [
+      "INTJ"
+    ],
+    "tags": [
+      "logic",
+      "discipline",
+      "calm"
+    ],
+    "strength": "قبل از حرف‌زدن، چند قدم جلوتر را می‌بینی.",
+    "blind": "گاهی زیادی به تصویر کامل فکر می‌کنی و شروع را عقب می‌اندازی.",
+    "risk": "گیرکردن در تحلیل و نرسیدن به اجرا.",
+    "tip": "یک نسخه‌ی کوچک و قابل‌اجرا بساز و همان را جلو ببر.",
+    "tone": "کم‌حرف، دقیق و آینده‌نگر"
+  },
+  {
+    "id": "architect",
+    "title": "معمار نظم",
+    "mbti": [
+      "ISTJ"
+    ],
+    "tags": [
+      "discipline",
+      "logic",
+      "calm"
+    ],
+    "strength": "روی تو می‌شود برای نظم و پیگیری حساب کرد.",
+    "blind": "ممکن است از تغییرات ناگهانی خوش‌ات نیاید.",
+    "risk": "زیاد ماندن در روش‌های قدیمی.",
+    "tip": "گاهی اجازه بده تجربه‌ی تازه، ساختار تو را بهتر کند.",
+    "tone": "منظم، مسئول و قابل‌اعتماد"
+  },
+  {
+    "id": "analyst",
+    "title": "تحلیل‌گر ژرف",
+    "mbti": [
+      "INTP"
+    ],
+    "tags": [
+      "logic",
+      "curiosity",
+      "calm"
+    ],
+    "strength": "الگوها را سریع می‌بینی و از پیچیدگی نمی‌ترسی.",
+    "blind": "ممکن است بیش از حد در فکر بمانی.",
+    "risk": "ایده‌های خوبِ زیادی که ناتمام می‌مانند.",
+    "tip": "برای هر ایده، یک قدم اجرایی خیلی کوچک تعریف کن.",
+    "tone": "کنجکاو، دقیق و کمی درون‌گرا"
+  },
+  {
+    "id": "mentor",
+    "title": "پژوهشگرِ مهربان",
+    "mbti": [
+      "INFJ"
+    ],
+    "tags": [
+      "warmth",
+      "curiosity",
+      "logic"
+    ],
+    "strength": "هم احساس را می‌فهمی، هم عمق ماجرا را.",
+    "blind": "زیاد از خودت انتظار کامل‌بودن داری.",
+    "risk": "فرسودگی به خاطر نگرانی‌های درونی.",
+    "tip": "به‌جای کامل‌بودن، به‌موقع‌بودن را انتخاب کن.",
+    "tone": "آرام، عمیق و انسانی"
+  },
+  {
+    "id": "guardian",
+    "title": "نگهبان صمیمی",
+    "mbti": [
+      "ISFJ"
+    ],
+    "tags": [
+      "warmth",
+      "discipline",
+      "calm"
+    ],
+    "strength": "در کنارت آدم‌ها احساس امنیت می‌کنند.",
+    "blind": "ممکن است خواسته‌ی خودت را عقب بیندازی.",
+    "risk": "راضی نگه‌داشتن همه به قیمت خستگی خودت.",
+    "tip": "مرزهای شخصی‌ات را آرام اما روشن نگه دار.",
+    "tone": "مهربان، ثابت‌قدم و وفادار"
+  },
+  {
+    "id": "commander",
+    "title": "فرمانده سنجیده",
+    "mbti": [
+      "ENTJ"
+    ],
+    "tags": [
+      "ambition",
+      "logic",
+      "discipline"
+    ],
+    "strength": "وقتی هدف روشن باشد، مسیر را خوب جلو می‌بری.",
+    "blind": "گاهی زیادی مستقیم می‌روی و از لطافت فضا کم می‌شود.",
+    "risk": "فشار آوردن بیش از حد به خودت و دیگران.",
+    "tip": "قدرتت وقتی بهتر می‌درخشد که با شنیدن همراه شود.",
+    "tone": "قاطع، هدف‌دار و پیشرو"
+  },
+  {
+    "id": "guide",
+    "title": "راهنمای الهام‌بخش",
+    "mbti": [
+      "ENFJ"
+    ],
+    "tags": [
+      "warmth",
+      "social",
+      "ambition"
+    ],
+    "strength": "می‌توانی آدم‌ها را دور یک هدف جمع کنی.",
+    "blind": "گاهی مسئول حالِ همه می‌شوی.",
+    "risk": "خسته‌شدن از زیادی مراقبت‌کردن.",
+    "tip": "به اندازه‌ی کمک‌کردن، از خودت هم مراقبت کن.",
+    "tone": "گرم، اثرگذار و الهام‌دهنده"
+  },
+  {
+    "id": "idea",
+    "title": "ایده‌پرداز آزاد",
+    "mbti": [
+      "ENTP"
+    ],
+    "tags": [
+      "creativity",
+      "curiosity",
+      "logic"
+    ],
+    "strength": "ذهن تو از هر زاویه‌ای راه‌حل می‌سازد.",
+    "blind": "ممکن است از هیجان ایده به اجرا نرسی.",
+    "risk": "پراکنده‌شدن بین گزینه‌های زیاد.",
+    "tip": "فقط یک ایده را تا انتها همراهی کن.",
+    "tone": "تیز، بازیگوش و پر از ایده"
+  },
+  {
+    "id": "dreamer",
+    "title": "خالق خیال‌پرداز",
+    "mbti": [
+      "INFP"
+    ],
+    "tags": [
+      "creativity",
+      "warmth",
+      "curiosity"
+    ],
+    "strength": "احساس و معنا را خوب می‌فهمی.",
+    "blind": "ممکن است زیادی نرم بگیری و نه گفتن سخت شود.",
+    "risk": "گم‌شدن بین آرمان و واقعیت.",
+    "tip": "یک چارچوب ساده برای رویاهایت بساز.",
+    "tone": "حساس، اصیل و الهام‌گرا"
+  },
+  {
+    "id": "artisan",
+    "title": "هنرمند مستقل",
+    "mbti": [
+      "ISFP"
+    ],
+    "tags": [
+      "creativity",
+      "calm",
+      "warmth"
+    ],
+    "strength": "سلیقه و حس زیبایی در تو پررنگ است.",
+    "blind": "از فشار زیاد خوش‌ات نمی‌آید.",
+    "risk": "عقب‌رفتن وقتی فضا بیش از حد شلوغ می‌شود.",
+    "tip": "به جای فرار از فشار، ریتم خودت را پیدا کن.",
+    "tone": "ظریف، آرام و شخصی"
+  },
+  {
+    "id": "explorer",
+    "title": "ماجراجوی میدان",
+    "mbti": [
+      "ESTP"
+    ],
+    "tags": [
+      "adventure",
+      "ambition",
+      "logic"
+    ],
+    "strength": "در لحظه خوب تصمیم می‌گیری و سریع حرکت می‌کنی.",
+    "blind": "حوصله‌ی مکث‌های طولانی نداری.",
+    "risk": "فقط به حرکت فکر کردن و کم‌توجهی به جزئیات.",
+    "tip": "قبل از حرکت، یک توقف کوتاه برای نقشه‌برداری داشته باش.",
+    "tone": "سریع، شجاع و عملی"
+  },
+  {
+    "id": "operator",
+    "title": "عملیات‌گر نتیجه‌محور",
+    "mbti": [
+      "ESTJ"
+    ],
+    "tags": [
+      "discipline",
+      "ambition",
+      "logic"
+    ],
+    "strength": "می‌دانی کارها چطور باید جلو بروند.",
+    "blind": "ممکن است از انعطاف کمتر لذت ببری.",
+    "risk": "تبدیل‌شدن به آدمی که فقط نتیجه را می‌بیند.",
+    "tip": "گاهی روش را نرم‌تر کن تا نتیجه هم بهتر شود.",
+    "tone": "سازمان‌مند، جدی و کارآمد"
+  },
+  {
+    "id": "host",
+    "title": "میزبان اجتماعی",
+    "mbti": [
+      "ESFJ"
+    ],
+    "tags": [
+      "social",
+      "warmth",
+      "discipline"
+    ],
+    "strength": "فضا را زنده و دلنشین می‌کنی.",
+    "blind": "زیاد درگیر رضایت دیگران می‌شوی.",
+    "risk": "فراموش‌کردن اولویت‌های خودت.",
+    "tip": "مرز بین مهربانی و فداکاری را نگه دار.",
+    "tone": "صمیمی، منظم و اجتماعی"
+  },
+  {
+    "id": "performer",
+    "title": "اجراگر پرانرژی",
+    "mbti": [
+      "ESFP"
+    ],
+    "tags": [
+      "social",
+      "humor",
+      "adventure"
+    ],
+    "strength": "حضور تو به جمع جان می‌دهد.",
+    "blind": "ممکن است از تکرار زود خسته شوی.",
+    "risk": "تمرکز نکردن روی یک مسیر طولانی.",
+    "tip": "انرژی‌ات را در یک مسیر قابل‌ادامه خرج کن.",
+    "tone": "شاد، زنده و تاثیرگذار"
+  },
+  {
+    "id": "mechanic",
+    "title": "سازنده آرام",
+    "mbti": [
+      "ISTP"
+    ],
+    "tags": [
+      "logic",
+      "adventure",
+      "calm"
+    ],
+    "strength": "در بحران، سرد و دقیق عمل می‌کنی.",
+    "blind": "احساسات را کمتر نشان می‌دهی.",
+    "risk": "دیده‌نشدن توان واقعی‌ات چون کم حرف می‌زنی.",
+    "tip": "گاهی نتیجه‌ات را بلندتر از همیشه نشان بده.",
+    "tone": "آرام، فنی و مستقل"
+  },
+  {
+    "id": "spark",
+    "title": "جستجوگر بی‌وقفه",
+    "mbti": [
+      "ENFP"
+    ],
+    "tags": [
+      "creativity",
+      "curiosity",
+      "social"
+    ],
+    "strength": "از یک جرقه، یک جهان می‌سازی.",
+    "blind": "همه چیز برایت جذاب می‌شود.",
+    "risk": "شروع‌های زیاد و ادامه‌های کم.",
+    "tip": "به جای ده ایده، یکی را عمیق کن.",
+    "tone": "گرم، الهام‌بخش و پرانرژی"
+  },
+  {
+    "id": "mediator",
+    "title": "پل‌ساز صمیمی",
+    "mbti": [
+      "ENFJ",
+      "ESFJ"
+    ],
+    "tags": [
+      "social",
+      "warmth",
+      "curiosity"
+    ],
+    "strength": "بین آدم‌ها تعادل ایجاد می‌کنی.",
+    "blind": "گاهی زیادی برای همه توضیح می‌دهی و خودت را فراموش می‌کنی.",
+    "risk": "خسته شدن از حل‌کردن تنش‌های اطراف.",
+    "tip": "به‌جای حل همه چیز، اول فضا را آرام کن.",
+    "tone": "مهربان، متوازن و قابل‌اعتماد"
+  },
+  {
+    "id": "builder",
+    "title": "کارآفرین واقع‌بین",
+    "mbti": [
+      "ENTJ",
+      "ESTJ"
+    ],
+    "tags": [
+      "ambition",
+      "logic",
+      "discipline"
+    ],
+    "strength": "می‌توانی از ایده، ساختار بسازی.",
+    "blind": "صبرت برای کندیِ دیگران کم است.",
+    "risk": "سفت‌کردن فضا بیش از حد.",
+    "tip": "ساختنِ خوب، فقط سرعت نیست؛ تحمل هم هست.",
+    "tone": "منسجم، جاه‌طلب و شفاف"
+  },
+  {
+    "id": "poet",
+    "title": "شاعر عمل‌گرا",
+    "mbti": [
+      "INFP",
+      "ISTJ"
+    ],
+    "tags": [
+      "creativity",
+      "warmth",
+      "discipline"
+    ],
+    "strength": "احساس را به چیزی مفید و قابل‌اجرا تبدیل می‌کنی.",
+    "blind": "بین دل و نظم گاهی کشمکش داری.",
+    "risk": "اگر یکی از این دو را زیادی رها کنی، تعادل می‌شکند.",
+    "tip": "رویا را با یک عادت کوچک نگه دار.",
+    "tone": "محترم، حساس و دقیق"
+  },
+  {
+    "id": "hunter",
+    "title": "شکارچی فرصت",
+    "mbti": [
+      "ESTP",
+      "ENTJ"
+    ],
+    "tags": [
+      "adventure",
+      "logic",
+      "ambition"
+    ],
+    "strength": "فرصت را سریع می‌بینی و معطل نمی‌مانی.",
+    "blind": "کمتر پیش می‌آید برای جزئیات مکث کنی.",
+    "risk": "خستگی از دویدن پشت فرصت‌ها.",
+    "tip": "هر فرصت خوب، لزوماً فوری نیست.",
+    "tone": "تیز، جسور و نتیجه‌محور"
+  },
+  {
+    "id": "watcher",
+    "title": "متفکر تیزبین",
+    "mbti": [
+      "INTP",
+      "INTJ"
+    ],
+    "tags": [
+      "logic",
+      "curiosity",
+      "discipline"
+    ],
+    "strength": "هم عمق را می‌بینی، هم الگو را.",
+    "blind": "ممکن است زیادی به دقتِ ذهنی اعتماد کنی.",
+    "risk": "فاصله گرفتن از اجرا به خاطر کامل‌بودن.",
+    "tip": "ذهن خوب وقتی کامل است که دست هم به کار باشد.",
+    "tone": "دقیق، عمیق و سنجیده"
+  },
+  {
+    "id": "advisor",
+    "title": "مشاور دقیق",
+    "mbti": [
+      "INFJ",
+      "INTP"
+    ],
+    "tags": [
+      "logic",
+      "warmth",
+      "curiosity"
+    ],
+    "strength": "حرف تو هم آرامش دارد، هم فکر.",
+    "blind": "زیاد به عمق می‌روی و گاهی ساده‌ترین راه را دیر می‌بینی.",
+    "risk": "تحلیل احساسات دیگران بیش از اندازه.",
+    "tip": "گاهی یک جواب ساده، بهترین جواب است.",
+    "tone": "سنجیده، صمیمی و قابل‌اعتماد"
+  },
+  {
+    "id": "minimal",
+    "title": "طراح مینیمال",
+    "mbti": [
+      "ISTP",
+      "INTJ"
+    ],
+    "tags": [
+      "logic",
+      "creativity",
+      "calm"
+    ],
+    "strength": "کم‌گویی و دقیق‌بودن، امضای توست.",
+    "blind": "در شلوغی انرژی‌ات زود پایین می‌آید.",
+    "risk": "نزدیک‌نشدن به آدم‌ها به خاطر سبک شخصی‌ات.",
+    "tip": "سادگی خوب است، اما نه به قیمت دوری.",
+    "tone": "تمیز، خلوت و حرفه‌ای"
+  },
+  {
+    "id": "spark2",
+    "title": "سازنده‌ی الهام",
+    "mbti": [
+      "ENFP",
+      "ENTP"
+    ],
+    "tags": [
+      "creativity",
+      "social",
+      "ambition"
+    ],
+    "strength": "دیگران را به حرکت می‌اندازی.",
+    "blind": "از یک ایده به ایده‌ی بعدی می‌پری.",
+    "risk": "فراموش‌کردن پایان کار به خاطر هیجان شروع.",
+    "tip": "شروع عالی است؛ تمام‌کردن، کمی باارزش‌تر.",
+    "tone": "پرشور، خلاق و متحرک"
+  },
+  {
+    "id": "navigator",
+    "title": "ناوبر آرام",
+    "mbti": [
+      "ISFP",
+      "INFJ"
+    ],
+    "tags": [
+      "calm",
+      "curiosity",
+      "warmth"
+    ],
+    "strength": "می‌توانی بی‌صدا، اما درست، مسیر را پیدا کنی.",
+    "blind": "گاهی آن‌قدر نرم پیش می‌روی که خواسته‌ی خودت را عقب می‌اندازی.",
+    "risk": "جمع‌شدن خستگی چون نیازهایت را دیر می‌گویی.",
+    "tip": "قبل از کمک‌کردن به دیگران، خواسته‌ی خودت را هم روشن کن.",
+    "tone": "آرام، دقیق و انسانی"
+  }
+];
+
+    const app = document.getElementById('app');
+    let state = null;
+
+    function freshState() {
+      return {
+        index: 0,
+        answers: [],
+        score: TRAITS.reduce((a, t) => (a[t] = 0, a), {})
+      };
+    }
+
+    function addWeights(target, weights) {
+      for (const [k, v] of Object.entries(weights)) {
+        if (!(k in target)) target[k] = 0;
+        target[k] += v;
+      }
+    }
+
+    function nextQuestion(choiceIndex) {
+      const q = QUESTIONS[state.index];
+      addWeights(state.score, q.o[choiceIndex].w);
+      state.answers.push(choiceIndex);
+      state.index++;
+      render();
+    }
+
+    function topTraitsFromScore(obj) {
+      return TRAITS.map(t => ({ trait: t, value: obj[t] || 0 }))
+        .sort((a, b) => b.value - a.value)
+        .slice(0, 4);
+    }
+
+    function traitLabel(trait) {
+      const map = {
+        logic: 'منطق',
+        creativity: 'خلاقیت',
+        discipline: 'انضباط',
+        social: 'اجتماعی‌بودن',
+        calm: 'آرامش',
+        adventure: 'ماجراجویی',
+        ambition: 'جاه‌طلبی',
+        curiosity: 'کنجکاوی',
+        warmth: 'صمیمیت',
+        humor: 'شوخ‌طبعی',
+      };
+      return map[trait] || trait;
+    }
+
+    function normalizeScore(score) {
+      const max = Math.max(...Object.values(score));
+      const result = {};
+      for (const [k, v] of Object.entries(score)) result[k] = max ? v / max : 0;
+      return result;
+    }
+
+    function computeMbti(score) {
+      const s = normalizeScore(score);
+      const axes = {
+        I: s.calm * 1.2 + s.logic * 0.7 + s.discipline * 0.7,
+        E: s.social * 1.2 + s.adventure * 0.7 + s.humor * 0.5,
+        N: s.creativity * 1.1 + s.curiosity * 1.1,
+        S: s.discipline * 0.8 + s.logic * 0.7 + s.warmth * 0.3,
+        T: s.logic * 1.2 + s.discipline * 0.6,
+        F: s.warmth * 1.0 + s.social * 0.8 + s.creativity * 0.2,
+        J: s.discipline * 1.1 + s.logic * 0.7 + s.calm * 0.3,
+        P: s.creativity * 0.8 + s.adventure * 0.8 + s.curiosity * 0.6 + s.humor * 0.3,
+      };
+      const code = [
+        axes.I >= axes.E ? 'I' : 'E',
+        axes.N >= axes.S ? 'N' : 'S',
+        axes.T >= axes.F ? 'T' : 'F',
+        axes.J >= axes.P ? 'J' : 'P'
+      ].join('');
+      return code;
+    }
+
+    function chooseProfile() {
+      const mbti = computeMbti(state.score);
+      const top = topTraitsFromScore(state.score).map(x => x.trait);
+      const topSet = new Set(top);
+
+      let best = PROFILES[0];
+      let bestScore = -Infinity;
+
+      for (const profile of PROFILES) {
+        let score = 0;
+        if (profile.mbti.includes(mbti)) score += 6;
+        const letters = profile.mbti.join('');
+        for (const c of mbti) if (letters.includes(c)) score += 1.5;
+
+        profile.tags.forEach((tag, idx) => {
+          if (topSet.has(tag)) score += idx === 0 ? 2.25 : 1.2;
+        });
+
+        if (profile.tags.includes(top[0])) score += 1.5;
+        if (profile.tags.includes(top[1])) score += 0.9;
+        if (profile.tags.includes(top[2])) score += 0.6;
+
+        // tiny deterministic tie-breaker from answers
+        score += (state.answers.reduce((a, b, i) => a + (b + 1) * (i + 3), 0) % 17) / 100;
+
+        if (score > bestScore) {
+          bestScore = score;
+          best = profile;
+        }
+      }
+
+      return { profile: best, mbti };
+    }
+
+    function itemScore(item, profile, topTraits) {
+      let score = 0;
+      const tags = new Set(item.tags);
+      for (const tag of profile.tags) if (tags.has(tag)) score += 3.25;
+      for (const tag of topTraits) if (tags.has(tag)) score += 1.25;
+      if (profile.tags[0] && tags.has(profile.tags[0])) score += 0.8;
+      return score;
+    }
+
+    function chooseOne(library, profile, topTraits) {
+      return library
+        .map((item, idx) => ({
+          ...item,
+          __score: itemScore(item, profile, topTraits) + (((item.title.length + idx * 7) % 11) / 100)
+        }))
+        .sort((a, b) => b.__score - a.__score)[0];
+    }
+
+    function chooseTwoSongs(profile, topTraits) {
+      const scored = SONGS
+        .map((item, idx) => ({
+          ...item,
+          __score: itemScore(item, profile, topTraits) + (((item.title.length + idx * 7) % 11) / 100)
+        }))
+        .sort((a, b) => b.__score - a.__score);
+
+      const first = scored[0];
+      let second = scored.find(x => x.title !== first.title && x.tags.some(t => !first.tags.includes(t)));
+      if (!second) second = scored[1];
+      return [first, second];
+    }
+
+    function renderStart() {
+      app.innerHTML = `
+        <div class="row">
+          <div class="panel">
+            <div class="tag"></div>
+            <h2 class="result-title">پرونده محرمانه شخصیت</h2>
+            <p class="sub" style="margin-top:10px">
+             25سؤال جواب بده و در آخر یک پرونده شخصی بگیر.
+            </p>
+            <div class="actions" style="margin-top:18px">
+              <button class="btn" id="startBtn">شروع تست</button>
+              
+            </div>
+            <p class="kbdline">برای جواب‌دادن از عددهای <code class="inline">1</code> تا <code class="inline">4</code> هم می‌توانی استفاده کنی.</p>
+          </div>
+          <div class="side-grid">
+            <div class="stat"><div class="label">حالت</div><div class="value">پرونده شخصی</div></div>
+            <div class="stat"><div class="label">روش</div><div class="value">25 سؤال</div></div>
+            <div class="stat"><div class="label">خروجی</div><div class="value">گزارش + پیشنهاد</div></div>
+          </div>
+        </div>
+      `;
+      document.getElementById('startBtn').onclick = () => { state = freshState(); render(); };
+      document.getElementById('demoBtn').onclick = () => {
+        state = freshState();
+        const sample = [1,3,2,0,1,2,0,3,1,3,2,0,1,2,0,3,1,0,2,3,1,2,0,3,1];
+        sample.forEach(i => {
+          const q = QUESTIONS[state.index];
+          addWeights(state.score, q.o[i].w);
+          state.answers.push(i);
+          state.index++;
+        });
+        render();
+      };
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.index];
+      const pct = Math.round((state.index / MAX_QUESTIONS) * 100);
+      app.innerHTML = `
+        <div class="row">
+          <div class="panel">
+            <div class="meta">
+              <div>سؤال ${state.index + 1} از ${MAX_QUESTIONS}</div>
+              <div>${pct}% پیشرفت</div>
+            </div>
+            <div class="progress"><div class="bar" style="width:${pct}%"></div></div>
+            <div class="question">${q.q}</div>
+            <div class="hint">یکی از گزینه‌ها را با کلیک یا کلیدهای <b>1</b> تا <b>4</b> انتخاب کن.</div>
+            <div class="options">
+              ${q.o.map((opt, idx) => `<button class="opt" data-i="${idx}"><kbd>${idx + 1}</kbd>${opt.t}</button>`).join('')}
+            </div>
+          </div>
+          <div class="side-grid">
+            <div class="stat"><div class="label">پاسخ‌های ثبت‌شده</div><div class="value">${state.answers.length}</div></div>
+            <div class="stat"><div class="label">راهنما</div><div class="value">1 تا 4</div></div>
+            <div class="stat"><div class="label">نتیجه</div><div class="value">پرونده کامل</div></div>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('.opt').forEach(btn => btn.onclick = () => nextQuestion(Number(btn.dataset.i)));
+    }
+
+    function makeCopyText(profile, mbti, topTraits, book, movie, novel, songs) {
+      const core = topTraits.slice(0, 3).map(t => traitLabel(t)).join('، ');
+      return [
+        'پرونده محرمانه شخصیت',
+        'سازنده: @Ya_Sin_000',
+        `تیپ نزدیک: ${mbti}`,
+        `پرونده: ${profile.title}`,
+        `قدرت اصلی: ${core}`,
+        `نقطه کور: ${profile.blind}`,
+        `خطر احتمالی: ${profile.risk}`,
+        `راهکار: ${profile.tip}`,
+        `پیشنهاد مطالعه: ${book.title}`,
+        `پیشنهاد تماشا: ${movie.title}`,
+        `رمان پیشنهادی: ${novel.title}`,
+        `آهنگ پیشنهادی: ${songs[0].title} / ${songs[1].title}`,
+      ].join('\n');
+    }
+
+    function renderResults() {
+      const { profile, mbti } = chooseProfile();
+      const topTraits = topTraitsFromScore(state.score).map(x => x.trait);
+      const book = chooseOne(BOOKS, profile, topTraits);
+      const movie = chooseOne(MOVIES, profile, topTraits);
+      const novel = chooseOne(NOVELS, profile, topTraits);
+      const songs = chooseTwoSongs(profile, topTraits);
+      const copyText = makeCopyText(profile, mbti, topTraits, book, movie, novel, songs);
+
+      const coreLine = topTraits.slice(0,3).map(traitLabel).join('، ');
+
+      app.innerHTML = `
+        <div class="row">
+          <div class="panel result-card">
+            <div class="tag">پرونده نهایی</div>
+            <div>
+              <div class="small">تیپ نزدیک</div>
+              <div class="result-big">${profile.title}</div>
+              <div class="result-chip">MBTI نزدیک: ${mbti}</div>
+            </div>
+            <p class="sub">بر اساس پاسخ‌های تو، این پرونده بیشتر با ${coreLine} هماهنگ شد.</p>
+
+            <div class="group-list">
+              <div class="item"><div><strong>قدرت اصلی</strong><div><span>${profile.strength}</span></div></div><div><span>${profile.tone}</span></div></div>
+              <div class="item"><div><strong>نقطه کور</strong><div><span>${profile.blind}</span></div></div><div><span>جایی که حواست لازم است</span></div></div>
+              <div class="item"><div><strong>خطر احتمالی</strong><div><span>${profile.risk}</span></div></div><div><span>هشدار</span></div></div>
+              <div class="item"><div><strong>راهکار</strong><div><span>${profile.tip}</span></div></div><div><span>نسخه بهتر تو</span></div></div>
+              <div class="item"><div><strong>کتاب پیشنهادی</strong><div><span>${book.title}</span></div></div><div><span>برای این تیپ</span></div></div>
+              <div class="item"><div><strong>فیلم پیشنهادی</strong><div><span>${movie.title}</span></div></div><div><span>برای حال‌و‌هوای تو</span></div></div>
+              <div class="item"><div><strong>رمان پیشنهادی</strong><div><span>${novel.title}</span></div></div><div><span>برای شخصیت تو</span></div></div>
+              <div class="item"><div><strong>آهنگ‌های پیشنهادی</strong><div><span>${songs[0].title} و ${songs[1].title}</span></div></div><div><span>دو انتخاب</span></div></div>
+            </div>
+
+            <div class="panel" style="background:rgba(255,255,255,.02)">
+              <h3 style="margin-bottom:10px">متن قابل کپی</h3>
+              <textarea class="copybox" id="copyBox" readonly>${copyText}</textarea>
+              <div class="actions">
+                <button class="btn" id="copyBtn">کپی کل متن</button>
+                <button class="btn secondary" id="restartBtn">شروع دوباره</button>
+              </div>
+            </div>
+          </div>
+          <div class="side-grid">
+            <div class="stat"><div class="label">پرونده</div><div class="value">${profile.title}</div></div>
+            <div class="stat"><div class="label">MBTI</div><div class="value">${mbti}</div></div>
+            <div class="stat"><div class="label">سبک کلی</div><div class="value">${profile.tone}</div></div>
+            <div class="stat"><div class="label">خلاصه</div><div class="value">${coreLine}</div></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('copyBtn').onclick = async () => {
+        const box = document.getElementById('copyBox');
+        try {
+          await navigator.clipboard.writeText(box.value);
+          const btn = document.getElementById('copyBtn');
+          const old = btn.textContent;
+          btn.textContent = 'کپی شد';
+          setTimeout(() => btn.textContent = old, 1200);
+        } catch (e) {
+          alert('کپی خودکار ممکن نبود. متن داخل باکس را دستی بردار.');
+        }
+      };
+      document.getElementById('restartBtn').onclick = () => { state = freshState(); render(); };
+    }
+
+    function render() {
+      if (!state) return renderStart();
+      if (state.index >= MAX_QUESTIONS) renderResults();
+      else renderQuestion();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!state || state.index >= MAX_QUESTIONS) return;
+      const n = Number(e.key);
+      if (n >= 1 && n <= 4) nextQuestion(n - 1);
+    });
+
+    render();
+</script>
+  <div style="text-align:center;margin-top:18px;color:rgba(243,245,255,.75);font-size:13px;line-height:1.8">Made by Yasin</div>
+</body>
+</html>
